@@ -8,29 +8,7 @@ I chose **Django** for its robust API capabilities and **MongoDB** because its f
 
 The following diagram illustrates how the system handles requests and isolates data:
 
-```mermaid
-graph TD
-    Client[Client / Frontend] -->|REST API over HTTP| Django[Django Backend Service]
-    
-    subgraph Docker Container: Web
-        Django
-        Auth[JWT Authentication]
-        Mgr[Mongo Manager]
-    end
-    
-    subgraph Docker Container: Database
-        Mongod[(MongoDB Instance)]
-    end
-    
-    Django -->|Connects via 'db' hostname| Mongod
-    
-    Mongod --> MasterDB[Master DB\n(Global Metadata)]
-    Mongod --> Org1[Collection: org_tesla\n(Tenant Data)]
-    Mongod --> Org2[Collection: org_spacex\n(Tenant Data)]
-    
-    style Django fill:#4ade80,stroke:#000,color:#fff
-    style Mongod fill:#60a5fa,stroke:#000,color:#fff
-```
+![System Architecture](architecture.svg)
 
 ## 🧠 Why This Architecture?
 
