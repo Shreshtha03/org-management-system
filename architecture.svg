@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <!-- Background -->
+  <rect width="800" height="500" fill="#f8f9fa"/>
+  
+  <!-- Styles -->
+  <style>
+    .box { fill: #ffffff; stroke: #333; stroke-width: 2px; }
+    .docker-box { fill: #e6f3ff; stroke: #007bff; stroke-width: 2px; stroke-dasharray: 5,5; }
+    .db-box { fill: #fff3e6; stroke: #ff9900; stroke-width: 2px; }
+    .text { font-family: Arial, sans-serif; text-anchor: middle; }
+    .title { font-weight: bold; font-size: 16px; }
+    .label { font-size: 14px; }
+    .arrow { stroke: #333; stroke-width: 2px; fill: none; }
+  </style>
+
+  <!-- Title -->
+  <text x="400" y="30" class="text title" font-size="20">Multi-Tenant System Architecture</text>
+
+  <!-- Client -->
+  <rect x="50" y="200" width="120" height="60" rx="5" class="box"/>
+  <text x="110" y="225" class="text title">Client</text>
+  <text x="110" y="245" class="text label">Frontend / API</text>
+
+  <!-- Docker Web Container -->
+  <rect x="250" y="100" width="200" height="280" rx="10" class="docker-box"/>
+  <text x="350" y="125" class="text title" fill="#007bff">Docker: Web</text>
+
+  <!-- Django App -->
+  <rect x="270" y="150" width="160" height="80" rx="5" class="box" fill="#d4edda"/>
+  <text x="350" y="180" class="text title">Django App</text>
+  <text x="350" y="200" class="text label">REST API</text>
+  <text x="350" y="220" class="text label">JWT Auth</text>
+
+  <!-- Mongo Manager -->
+  <rect x="270" y="260" width="160" height="60" rx="5" class="box"/>
+  <text x="350" y="295" class="text label">MongoManager Utility</text>
+
+  <!-- Docker DB Container -->
+  <rect x="530" y="100" width="220" height="280" rx="10" class="docker-box" stroke="#28a745"/>
+  <text x="640" y="125" class="text title" fill="#28a745">Docker: DB</text>
+
+  <!-- MongoDB -->
+  <rect x="550" y="150" width="180" height="200" rx="5" class="db-box"/>
+  <text x="640" y="175" class="text title">MongoDB</text>
+  
+  <!-- Collections -->
+  <rect x="570" y="200" width="140" height="40" rx="3" class="box"/>
+  <text x="640" y="225" class="text label">Master DB</text>
+  
+  <rect x="570" y="250" width="140" height="40" rx="3" class="box" stroke-dasharray="3,3"/>
+  <text x="640" y="275" class="text label">Collection: Org A</text>
+  
+  <rect x="570" y="300" width="140" height="40" rx="3" class="box" stroke-dasharray="3,3"/>
+  <text x="640" y="325" class="text label">Collection: Org B</text>
+
+  <!-- Arrows -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+    </marker>
+  </defs>
+
+  <!-- Client to Django -->
+  <line x1="170" y1="230" x2="250" y2="230" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="210" y="220" class="text label" font-size="10">HTTP</text>
+
+  <!-- Django to Mongo -->
+  <line x1="450" y1="230" x2="530" y2="230" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="490" y="220" class="text label" font-size="10">TCP:27017</text>
+
+</svg>
