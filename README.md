@@ -80,5 +80,6 @@ How easy it was to connect Django to Mongo using `pymongo`. I didn't need a heav
 
 ---
 
-*Created by:* [Your Name]
+*Created by:* [Shreshtha Srivastva]
 *Role:* Backend Engineer
+
